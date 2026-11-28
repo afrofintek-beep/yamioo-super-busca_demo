@@ -9,6 +9,10 @@ import { PLANOS, CICLOS, precoTotal, akz, type PlanoId, type Ciclo } from "./lib
 import { gerarCartao, deeplink, baixar } from "./lib/cartao";
 import { atividadesPara } from "./lib/atividades";
 
+const cartoAttribution =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+  '&copy; <a href="https://carto.com/attribution/">CARTO</a>';
+
 /* ---------- paleta / marca ---------- */
 const INK = "#0c1420", INK2 = "#141019", CARD = "#181521";
 const LINE = "rgba(255,255,255,0.09)";
@@ -310,8 +314,12 @@ function MapaPonto({ r, onClose }: { r: Result; onClose: () => void }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !c) return;
-    const map = L.map(el, { attributionControl: false });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19 }).addTo(map);
+    const map = L.map(el);
+    map.attributionControl.setPrefix("<strong>Nzila Maps</strong>");
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19,
+      attribution: cartoAttribution,
+    }).addTo(map);
     map.setView([c.lat, c.lng], 16);
     const col = r.verificado ? "#FF6B35" : "#19C6AC";
     L.circleMarker([c.lat, c.lng], { radius: 11, color: col, fillColor: col, fillOpacity: 0.9, weight: 3 }).addTo(map).bindPopup(`<b>${r.nome}</b>`).openPopup();
@@ -438,8 +446,12 @@ function MapaLista({ resultados, onOpen, onPonto, onShare }: {
   useEffect(() => {
     const el = mapEl.current;
     if (!el) return;
-    const map = L.map(el, { attributionControl: false, zoomControl: true });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19 }).addTo(map);
+    const map = L.map(el, { zoomControl: true });
+    map.attributionControl.setPrefix("<strong>Nzila Maps</strong>");
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19,
+      attribution: cartoAttribution,
+    }).addTo(map);
     mapRef.current = map;
     markers.current = {};
     const ms: L.CircleMarker[] = [];
