@@ -9,6 +9,8 @@ import { PLANOS, CICLOS, precoTotal, akz, type PlanoId, type Ciclo } from "./lib
 import { gerarCartao, deeplink, baixar } from "./lib/cartao";
 import { atividadesPara } from "./lib/atividades";
 
+const njilaWordmark = new URL("./assets/njila-wordmark.png", import.meta.url).href;
+const njilaMapPrefix = `<img src="${njilaWordmark}" alt="NJILA" width="184" height="57" style="width:184px;max-width:calc(100% - 14px);height:auto;padding:7px;box-sizing:content-box;vertical-align:middle;background:#F7F4EC">`;
 const cartoAttribution =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
   '&copy; <a href="https://carto.com/attribution/">CARTO</a>';
@@ -315,7 +317,7 @@ function MapaPonto({ r, onClose }: { r: Result; onClose: () => void }) {
     const el = ref.current;
     if (!el || !c) return;
     const map = L.map(el);
-    map.attributionControl.setPrefix("<strong>Nzila Maps</strong>");
+    map.attributionControl.setPrefix(njilaMapPrefix);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
       maxZoom: 19,
       attribution: cartoAttribution,
@@ -447,7 +449,7 @@ function MapaLista({ resultados, onOpen, onPonto, onShare }: {
     const el = mapEl.current;
     if (!el) return;
     const map = L.map(el, { zoomControl: true });
-    map.attributionControl.setPrefix("<strong>Nzila Maps</strong>");
+    map.attributionControl.setPrefix(njilaMapPrefix);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
       maxZoom: 19,
       attribution: cartoAttribution,
